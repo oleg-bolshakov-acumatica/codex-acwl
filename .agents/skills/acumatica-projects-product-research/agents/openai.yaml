@@ -1,0 +1,4 @@
+interface:
+  display_name: "Projects and Construction Product Research"
+  short_description: "Explore ERP behavior, feature ideas, and Jira precedents"
+  default_prompt: "Use $acumatica-projects-product-research to investigate this business need, check for existing capabilities, and assess the options."
