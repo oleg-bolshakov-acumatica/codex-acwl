@@ -149,7 +149,7 @@ scripts/Start-Codex.ps1
 
 The launcher:
 
-1. Starts `db-proxy` if `http://127.0.0.1:8765/status` is not responding.
+1. Starts `db-proxy` in a separate visible PowerShell window if `http://127.0.0.1:8765/status` is not responding.
 2. Fails fast if that endpoint is already occupied by a backend other than
    `db-proxy-0.2.0`.
 3. Verifies that `.codex/config.toml` exists.

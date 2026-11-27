@@ -76,17 +76,16 @@ function Ensure-DbProxy {
         return
     }
 
-    $serverScript = Join-Path $ProjectRoot "db-proxy/scripts/Start-DbProxyServer.ps1"
-    if (-not (Test-Path -LiteralPath $serverScript)) {
-        throw "Cannot find db-proxy server script at $serverScript."
+    $proxyLauncher = Join-Path $ProjectRoot "db-proxy/Start.ps1"
+    if (-not (Test-Path -LiteralPath $proxyLauncher -PathType Leaf)) {
+        throw "Cannot find db-proxy launcher at $proxyLauncher."
     }
 
-    Write-Host ("[db-proxy] not responding on {0}; starting it..." -f $baseUrl)
-    Start-Process powershell -WindowStyle Hidden -ArgumentList @(
-        "-NoProfile",
-        "-ExecutionPolicy", "Bypass",
-        "-File", $serverScript
-    ) | Out-Null
+    Write-Host ("[db-proxy] not responding on {0}; starting it in a new window..." -f $baseUrl)
+    & $proxyLauncher
+    if ($LASTEXITCODE -ne 0) {
+        throw "The db-proxy launcher exited with code $LASTEXITCODE."
+    }
 
     $deadline = (Get-Date).AddSeconds($TimeoutSec)
     while ((Get-Date) -lt $deadline) {

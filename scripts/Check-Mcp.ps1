@@ -141,16 +141,12 @@ if ($blocks.ContainsKey("powershell-mcp-facade")) {
         $facadeErrors += "command must be powershell"
     }
 
-    $configuredCwd = Get-TomlStringValue -Block $facadeBlock -Key "cwd"
-    $isProjectRootCwd = -not [string]::IsNullOrWhiteSpace($configuredCwd) -and
-        [System.IO.Path]::IsPathRooted($configuredCwd) -and
-        [System.IO.Path]::GetFullPath($configuredCwd).TrimEnd([char[]]@('\', '/')) -eq $projectRoot.TrimEnd([char[]]@('\', '/'))
-    if ($configuredCwd -ne "." -and -not $isProjectRootCwd) {
-        $facadeErrors += "cwd must be . or the absolute project root"
+    if ($facadeBlock -cmatch '(?m)^[ \t]*cwd[ \t]*=') {
+        $facadeErrors += "omit cwd so Codex uses the session working directory"
     }
 
-    $args = @(Get-TomlStringArrayValue -Block $facadeBlock -Key "args")
-    if ("scripts/Start-McpServer.ps1" -notin $args) {
+    $facadeArgs = @(Get-TomlStringArrayValue -Block $facadeBlock -Key "args")
+    if ("scripts/Start-McpServer.ps1" -notin $facadeArgs) {
         $facadeErrors += "args must include scripts/Start-McpServer.ps1"
     }
 
@@ -169,9 +165,7 @@ if ($blocks.ContainsKey("powershell-mcp-facade")) {
     }
     else {
         try {
-            $scriptPath = Join-Path $projectRoot "scripts/Start-McpServer.ps1"
-            $smokeArgs = @("-NoProfile", "-ExecutionPolicy", "RemoteSigned", "-File", $scriptPath)
-            $toolNames = @(Invoke-StdioSmokeTest -Command "powershell" -Arguments $smokeArgs -WorkingDirectory $projectRoot)
+            $toolNames = @(Invoke-StdioSmokeTest -Command "powershell" -Arguments $facadeArgs -WorkingDirectory $projectRoot)
             $missingTools = @($expectedFacadeTools | Where-Object { $_ -notin $toolNames })
             $unexpectedTools = @($toolNames | Where-Object { $_ -notin $expectedFacadeTools })
 
