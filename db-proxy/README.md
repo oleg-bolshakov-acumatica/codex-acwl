@@ -64,6 +64,13 @@ From an open PowerShell session, run the same launcher:
 .\db-proxy\Start.ps1
 ```
 
+To keep the backend in the current window instead, for example while debugging
+(logs on stderr; Ctrl+C to stop), run the server script directly:
+
+```powershell
+.\db-proxy\scripts\Start-DbProxyServer.ps1
+```
+
 If the proxy is down, `scripts/Start-Codex.ps1` calls the same launcher
 before starting Codex. Use `scripts/Start-Codex.ps1 -ProxyOnly`
 to start the proxy without opening Codex, or `-SkipProxy` to skip auto-start.
