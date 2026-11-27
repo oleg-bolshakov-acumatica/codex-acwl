@@ -5,8 +5,9 @@ Import-Module (Join-Path $PSScriptRoot "BackendClient.psm1") -Force
 Import-Module (Join-Path $PSScriptRoot "Errors.psm1") -Force
 
 # Light workspace (codex-acwl): this facade exposes only read-only SQL tools.
-# Jira/Wiki access has moved to the corporate jira-internal / wiki-internal MCP
-# servers, and pull-request inspection moved to git over the local code/ repo.
+# Jira/Wiki access lives on the corporate jira-internal / wiki-internal MCP
+# servers, pull requests on bitbucket-internal, and branch / commit-range diffs
+# come from git over the local code/ repo.
 
 function Get-ObjectPropertyValue {
     param(
@@ -330,7 +331,7 @@ function Get-McpCapabilityDescription {
             "Use sql.search_schema and sql.describe_table before relying on uncertain metadata.",
             "Use sql.select for one bounded side-effect-free SELECT query; prefer named parameters for external values.",
             "For Jira use the jira-internal MCP server; for Wiki use the wiki-internal MCP server.",
-            "For pull-request / branch diffs use git over the local code/ repository."
+            "For pull requests use the bitbucket-internal MCP server; for branch / commit-range diffs use git over the local code/ repository."
         )
     }
 }
