@@ -41,8 +41,8 @@ local Acumatica product checkout when a workflow needs source-code evidence.
 ## MCP Servers
 
 Codex receives the fixed MCP server set from `.codex/config.toml` when the
-workspace is trusted. `scripts/Start-Codex.ps1` launches Codex with
-`-C <workspace-root>` so the project config is in scope.
+workspace is trusted. Start Codex from the workspace root, or pass
+`-C <workspace-root>`, so the project config is in scope.
 
 This workspace does not use a project-local Codex plugin or patch
 `~/.codex/config.toml`. The repository-local MCP configuration is the only
@@ -61,8 +61,8 @@ OAuth flow they request on first use. The SQL facade can list its tools even whe
 
 ## MCP Authorization Troubleshooting
 
-First confirm that the project MCP config is loaded. Start Codex through the
-workspace launcher and check `/mcp`, or run `scripts/Check-Mcp.ps1`. On a clean
+First confirm that the project MCP config is loaded. Start Codex from the
+workspace root and check `/mcp`, or run `scripts/Check-Mcp.ps1`. On a clean
 machine, Codex must trust the workspace before it loads `.codex/config.toml`.
 
 Use explicit MCP login when Jira or Wiki tool calls fail with an authentication
@@ -80,10 +80,10 @@ Complete the browser OAuth flow with the Acumatica account that has the needed
 Jira and Confluence permissions. The commands must be run from a machine on the
 Acumatica corporate network with private access enabled.
 
-After logging in, restart Codex through the workspace launcher and check `/mcp`:
+After logging in, restart Codex from the workspace root and check `/mcp`:
 
 ```powershell
-scripts/Start-Codex.ps1
+codex
 ```
 
 ## MCP Availability Checks
@@ -141,27 +141,30 @@ workspace.
 
 ## Getting Started
 
-Start Codex through the workspace launcher:
+SQL tools need the local `db-proxy` backend. Start it once from the workspace
+root and leave its window open. It serves every session until you close the
+window or sign out of Windows. Skip this step when the task does not use SQL.
 
 ```powershell
-scripts/Start-Codex.ps1
+.\db-proxy\Start.ps1
 ```
 
-The launcher:
+You can also right-click `db-proxy/Start.ps1` in File Explorer and select
+**Run with PowerShell**. If you start the backend after Codex, retry the SQL
+request; Codex does not need a restart.
 
-1. Starts `db-proxy` in a separate visible PowerShell window if `http://127.0.0.1:8765/status` is not responding.
-2. Fails fast if that endpoint is already occupied by a backend other than
-   `db-proxy-0.2.0`.
-3. Verifies that `.codex/config.toml` exists.
-4. Launches `codex -C <workspace-root>`, letting Codex load the trusted project
-   MCP configuration.
-
-Useful launcher switches:
+Then start Codex from the workspace root as usual:
 
 ```powershell
-scripts/Start-Codex.ps1 -SkipProxy   # assume db-proxy is managed elsewhere
-scripts/Start-Codex.ps1 -ProxyOnly   # start/probe db-proxy and exit
+codex
 ```
+
+`scripts/Start-Codex.ps1` is an optional launcher that combines both steps. It
+starts `db-proxy` if `http://127.0.0.1:8765/status` is not responding, fails
+fast if that endpoint is occupied by a backend other than `db-proxy-0.2.0`,
+verifies that `.codex/config.toml` exists, and launches
+`codex -C <workspace-root>`. Use `-SkipProxy` to skip the backend step or
+`-ProxyOnly` to start the backend without opening Codex.
 
 Validate the MCP configuration without launching Codex:
 
@@ -192,11 +195,13 @@ branch or commit range in `code/`.
 
 High-level workflow skills:
 
+- `acumatica-projects-product-research`
 - `acumatica-support-request-analysis`
 - `acumatica-code-review`
 - `acumatica-spec-verification`
 - `acumatica-feature-final-review`
 - `acumatica-small-bugfix`
+- `acumatica-bug-backport`
 - `acumatica-feature-development`
 - `acumatica-technical-specification`
 - `functional-spec-risk-analysis`

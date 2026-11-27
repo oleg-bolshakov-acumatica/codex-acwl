@@ -251,7 +251,7 @@ try {
     }
 }
 catch {
-    Write-Host ("[db   ] db-proxy              -> /status not reachable on {0} (use scripts/Start-Codex.ps1 -ProxyOnly to start it)" -f $dbProxyBaseUrl)
+    Write-Host ("[db   ] db-proxy              -> /status not reachable on {0} (start it with db-proxy/Start.ps1)" -f $dbProxyBaseUrl)
 }
 
 if ($failures -gt 0) {
@@ -261,5 +261,5 @@ if ($failures -gt 0) {
 }
 
 Write-Host ""
-Write-Host "Codex MCP project configuration looks healthy. Run scripts/Start-Codex.ps1 and check /mcp after Codex starts."
+Write-Host "Codex MCP project configuration looks healthy. Start Codex from the workspace root and check /mcp."
 exit 0
