@@ -32,11 +32,11 @@ codex-acwl/
   db-proxy/                              Local read-only SQL backend.
   scripts/                               Startup, health-check, and smoke tests.
   docs/                                  Architecture/business/database/reference docs.
-  code/                                  Local product checkout placeholder (git-ignored).
+  code/                                  Local product checkout (git-ignored, added separately).
 ```
 
-`code/` is intentionally empty in this scaffold. Populate it separately with a
-local Acumatica product checkout when a workflow needs source-code evidence.
+Add a local Acumatica product checkout under `code/` when a workflow needs
+source-code evidence.
 
 ## MCP Servers
 
