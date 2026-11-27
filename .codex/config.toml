@@ -29,6 +29,12 @@ tool_timeout_sec = 60
 url = "https://wmcp.acumatica.com/mcp"
 tool_timeout_sec = 60
 
+[mcp_servers.wiki-internal.tools.confluence_update_page]
+approval_mode = "approve"
+
+[mcp_servers.wiki-internal.tools.confluence_update_page_section]
+approval_mode = "approve"
+
 [mcp_servers.bitbucket-internal]
 url = "https://mcp-gateway.acumatica.com/bitbucket"
 tool_timeout_sec = 60
