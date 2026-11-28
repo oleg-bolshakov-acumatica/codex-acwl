@@ -11,7 +11,7 @@ sandbox_mode = "workspace-write"
 [mcp_servers.powershell-mcp-facade]
 command = "powershell"
 # Resolve the script from the Codex session working directory.
-args = ["-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "RemoteSigned", "-File", "scripts/Start-McpServer.ps1"]
+args = ["-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "RemoteSigned", "-File", "db-mcp/scripts/Start-McpServer.ps1"]
 startup_timeout_sec = 20
 tool_timeout_sec = 60
 enabled_tools = ["sql.select", "sql.list_databases", "sql.search_schema", "sql.describe_table", "server.describe_capabilities"]

@@ -9,7 +9,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $configPath = Join-Path $projectRoot ".codex/config.toml"
 $expectedServers = @("acumatica-development-guidance", "bitbucket-internal", "jira-internal", "powershell-mcp-facade", "wiki-internal")
 $expectedFacadeTools = @("sql.describe_table", "sql.list_databases", "sql.search_schema", "sql.select", "server.describe_capabilities")
@@ -146,8 +146,8 @@ if ($blocks.ContainsKey("powershell-mcp-facade")) {
     }
 
     $facadeArgs = @(Get-TomlStringArrayValue -Block $facadeBlock -Key "args")
-    if ("scripts/Start-McpServer.ps1" -notin $facadeArgs) {
-        $facadeErrors += "args must include scripts/Start-McpServer.ps1"
+    if ("db-mcp/scripts/Start-McpServer.ps1" -notin $facadeArgs) {
+        $facadeErrors += "args must include db-mcp/scripts/Start-McpServer.ps1"
     }
 
     $enabledTools = @(Get-TomlStringArrayValue -Block $facadeBlock -Key "enabled_tools")

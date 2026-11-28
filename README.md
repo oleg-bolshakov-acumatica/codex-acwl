@@ -27,10 +27,8 @@ codex-acwl/
   .codex/config.toml                      Codex project MCP configuration.
   .agents/
     skills/                              Workflow and access skills.
-  core/                                  PowerShell modules for the SQL-only facade.
-  config/server.config.json              Facade server and backend configuration.
+  db-mcp/                                SQL-only MCP facade, its config, and Check-Mcp.ps1.
   db-proxy/                              Local read-only SQL backend.
-  scripts/                               Startup, health-check, and smoke tests.
   docs/                                  Architecture/business/database/reference docs.
   code/                                  Local product checkout (git-ignored, added separately).
 ```
@@ -62,7 +60,7 @@ OAuth flow they request on first use. The SQL facade can list its tools even whe
 ## MCP Authorization Troubleshooting
 
 First confirm that the project MCP config is loaded. Start Codex from the
-workspace root and check `/mcp`, or run `scripts/Check-Mcp.ps1`. On a clean
+workspace root and check `/mcp`, or run `db-mcp/scripts/Check-Mcp.ps1`. On a clean
 machine, Codex must trust the workspace before it loads `.codex/config.toml`.
 
 Use explicit MCP login when Jira or Wiki tool calls fail with an authentication
@@ -94,9 +92,9 @@ approved MCP paths. Codex may also show globally installed servers that are not
 owned by this workspace.
 
 ```powershell
-scripts/Check-Mcp.ps1
-scripts/Check-Mcp.ps1 -SkipSmokeTest
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Smoke-Test-Sql-Discovery.ps1
+db-mcp/scripts/Check-Mcp.ps1
+db-mcp/scripts/Check-Mcp.ps1 -SkipSmokeTest
+db-proxy/scripts/Smoke-Test-DbProxy.ps1
 ```
 
 Use these checks to separate the failure mode:
@@ -159,25 +157,19 @@ Then start Codex from the workspace root as usual:
 codex
 ```
 
-`scripts/Start-Codex.ps1` is an optional launcher that combines both steps. It
-starts `db-proxy` if `http://127.0.0.1:8765/status` is not responding, fails
-fast if that endpoint is occupied by a backend other than `db-proxy-0.2.0`,
-verifies that `.codex/config.toml` exists, and launches
-`codex -C <workspace-root>`. Use `-SkipProxy` to skip the backend step or
-`-ProxyOnly` to start the backend without opening Codex.
-
 Validate the MCP configuration without launching Codex:
 
 ```powershell
-scripts/Check-Mcp.ps1
-scripts/Check-Mcp.ps1 -SkipSmokeTest
+db-mcp/scripts/Check-Mcp.ps1
+db-mcp/scripts/Check-Mcp.ps1 -SkipSmokeTest
 ```
 
-Exercise SQL end to end after `db-proxy` is running:
+Check the backend directly after `db-proxy` is running:
 
 ```powershell
-scripts/Smoke-Test-Sql.ps1
-scripts/Smoke-Test-Sql.ps1 -Schema MyDb -Query "SELECT TOP 1 * FROM COMPANY"
+db-proxy/scripts/Smoke-Test-DbProxy.ps1
+db-proxy/scripts/Smoke-Test-DbProxy.ps1 -Database MyDb -Query "SELECT TOP 1 * FROM COMPANY"
+db-proxy/scripts/Test-SqlProvider.ps1
 ```
 
 ## Product Source Checkout
