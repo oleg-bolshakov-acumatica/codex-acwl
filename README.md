@@ -1,23 +1,12 @@
-# codex-acwl - Acumatica Application Engineer Workspace, Light (Codex)
+# codex-acwl - Acumatica Application Engineer Workspace (Codex)
 
 A self-contained Codex workspace for Acumatica ERP application engineering on the
-Projects/Construction team. This is the light variant: external context comes
-from the corporate `jira-internal`, `wiki-internal`, and `bitbucket-internal`
-MCP servers, read-only SQL through a local PowerShell facade, and git over a
-local product checkout.
+Projects/Construction team. External context comes from the corporate
+`jira-internal`, `wiki-internal`, and `bitbucket-internal` MCP servers, read-only
+SQL through a local PowerShell facade, and git over a local product checkout.
 
 The operating contract for the agent lives in `AGENTS.md`. This README is for
 humans setting up and maintaining the workspace.
-
-## What Light Changes Vs. `codex-acw`
-
-- `powershell-mcp-facade` is trimmed to read-only SQL only: bounded select,
-  database discovery, and schema metadata tools plus `server.describe_capabilities`.
-- Jira and Wiki are read through the corporate `jira-internal` and
-  `wiki-internal` HTTP MCP servers.
-- Bitbucket pull requests are inspected through `bitbucket-internal`; local
-  branch and commit ranges remain available through `local-change-access`.
-- The local SQL backend is `db-proxy` on `http://127.0.0.1:8765`.
 
 ## Layout
 
@@ -174,8 +163,7 @@ db-proxy/scripts/Test-SqlProvider.ps1
 
 ## Product Source Checkout
 
-The Acumatica ERP product sources are not part of this workspace and are not
-copied from `codex-acw`.
+The Acumatica ERP product sources are not part of this workspace.
 
 Place a local clone, worktree, junction, or symlink under `code/` so that
 `code/.git` resolves when source workflows need it. If the source lives
