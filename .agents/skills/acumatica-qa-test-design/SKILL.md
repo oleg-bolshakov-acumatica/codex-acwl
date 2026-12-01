@@ -7,7 +7,7 @@ description: Prepare manual QA or acceptance checks for an Acumatica ERP Project
 
 ## Choose the workflow
 
-Use this skill for requests such as “How do I reproduce AC-123456 and verify the fix?”, “What should I check when accepting AC-234567?”, or “What regression tests should QA run for the technical change in AC-345678?”. Route requests for implementation coverage against a specification to `acumatica-spec-verification`, defect diagnosis and workarounds to `acumatica-support-request-analysis`, and conversion of an existing design into Selenium code to `qa-toolkit:creating-tests-from-design` when available.
+Use this skill for requests such as “How do I reproduce AC-123456 and verify the fix?”, “What should I check when accepting AC-234567?”, or “What regression tests should QA run for the technical change in AC-345678?”. Route requests for implementation coverage against a specification to `acumatica-spec-verification`, and route defect diagnosis and workarounds to `acumatica-support-request-analysis`.
 
 Explain the business purpose, who or what the change affects, and the observable behavior before and after the change when known. Prepare a QA plan in the user's language. Keep product, Git, Jira, Wiki, and database access read-only under the workspace rules. Use [the plan template](references/manual-test-plan-template.md) for the handoff and [the Projects/Construction checks](references/projects-construction-checks.md) when the change crosses document states, financial effects, or modules.
 
