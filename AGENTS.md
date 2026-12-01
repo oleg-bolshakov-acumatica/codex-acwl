@@ -66,6 +66,7 @@ Use high-level workflow skills for task-specific context. Select the relevant pr
 - `acumatica-support-request-analysis` - Support Request analysis for the Projects/Construction team: Jira title/description/comments, related items, read-only SQL diagnostics, source-code analysis, root cause, workaround, iteration gate, and Jira comment draft.
 - `acumatica-code-review` - read-only review of a pull request, branch, or diff against Jira intent, architecture, domain, migration, database, test, and maintainability risk.
 - `acumatica-spec-verification` - read-only verification that a pull request or implementation covers a functional specification from Jira and/or Wiki before QA.
+- `acumatica-qa-test-design` - prepare manual QA acceptance by Jira key for a bugfix, Change Request, or technical item. Explain what to verify and how, with reproduction, targeted regression, integration-test selection, or detection SQL as applicable.
 - `acumatica-feature-final-review` - read-only final review of a Projects/Construction feature after iterative development, with separate functional coverage and technical/architectural reconciliation passes, available QA feedback, and assessment of accumulated complexity before handoff or merge.
 - `acumatica-small-bugfix` - minimal low-risk correction for a narrow defect when expected behavior, base branch, and validation are sufficiently clear.
 - `acumatica-bug-backport` - approval-gated creation of a local Service Pack or Patch backport branch and commit from an existing source fix and existing backport Bug; stops before push, pull request, Jira workflow changes, or cascade merge.
@@ -82,6 +83,8 @@ Accepted inputs include Jira ticket ID, Support Request ID, functional specifica
 When Jira context is available, use it. For code review, a specific pull request, branch, or commit range is sufficient input; derive the linked Jira item from PR metadata, branch naming, or commit messages when available instead of asking the user. Resolve a PR through `bitbucket-pr-access`; a numeric PR ID without repository coordinates must be resolved from a URL or Jira Development data first.
 
 Specification verification requires sufficient functional requirements. Use Jira requirements when they are complete enough and otherwise resolve the linked or provided specification.
+
+QA test design starts with the Jira item. Sales Demo or another named dataset and Selenium test sources are optional evidence. Request access when it can improve the plan and proceed with the context available.
 
 Feature development and final feature review use versioned functional requirements from the Jira item, Wiki pages, or Markdown files in Git or at local paths. If sufficient requirements are unavailable, explicitly ask for one of those sources. Record each source type, exact URL or other locator, and version before analysis, then record the version analyzed in session notes. Follow `docs/FEATURE_DEVELOPMENT_WORKFLOW.md` for the intake and version checks. Include QA Acceptance issues in final review when available.
 

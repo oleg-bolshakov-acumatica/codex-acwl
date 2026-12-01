@@ -179,12 +179,18 @@ High-level workflow skills:
 - `acumatica-support-request-analysis`
 - `acumatica-code-review`
 - `acumatica-spec-verification`
+- `acumatica-qa-test-design`
 - `acumatica-feature-final-review`
 - `acumatica-small-bugfix`
 - `acumatica-bug-backport`
 - `acumatica-feature-development`
 - `acumatica-technical-specification`
 - `functional-spec-risk-analysis`
+
+For QA test design, ask “What should I verify when accepting AC-123456?” or
+“How do I reproduce AC-123456 and confirm the fix?” The plan uses available
+Jira and implementation evidence and can draw on a test dataset, Selenium test
+sources, or detection SQL when those sources help.
 
 Lower-level access and analysis skills include `jira-access`, `wiki-access`,
 `bitbucket-pr-access`, `local-change-access`, `database-access`, `jira-similar-search`,

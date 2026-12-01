@@ -1,0 +1,14 @@
+# Choose checks for Projects and Construction
+
+Start with [the business model](../../../../docs/BUSINESS_MODEL.md) to locate the document, transaction, or balance that owns the result. Use the matrix to choose cases that can distinguish the changed behavior from a regression.
+
+| Change affects | Checks to consider |
+| --- | --- |
+| Document lifecycle | Observe the initial state and the state after Save, reopen, approval, release, cancellation, or reversal where applicable. Test repeated processing when the changed path might create a duplicate or apply a financial effect twice. After a rejected operation, observe the source status and any downstream records that might have been partially written. |
+| Budget, projection, or balance | Record the baseline and choose values that make the expected movement distinguishable. Compare the same project, task, account group, and applicable inventory and cost code dimensions. Identify the original, revised, pending, committed, actual, or forecast measure, and use the correct currency, precision, and period. |
+| Change control or procurement | Follow the chain from Change Request to Change Order and from PO or Subcontract lines to commitments where in scope. For cost-only versus full release, verify the applicable cost and revenue effects separately. Check commitment tracking setup, receipts, bills, cancellations, or open quantities only where they affect the changed rule. |
+| Billing, payment, or retainage | Identify the owner and checkpoint for PM billing, AR/AP release, and settlement. Compare the linked documents and amounts at the applicable event. For construction payment controls, check whether the rule warns, blocks, or permits the action and what evidence the user sees. |
+| Configuration, permissions, or entry path | Test the feature or setting values that toggle the relevant behavior. Use realistic role and branch scopes when eligibility or visibility changes. Add Classic UI, Modern UI, import, API, or processing-screen cases when they share or bypass the changed path in a way that matters. |
+| Existing data or background processing | Include pre-existing documents or upgraded data when behavior depends on their history. Observe results after the process has finished and the target view has refreshed. Test retries, partial selection, or stale input only where a plausible failure in the changed path makes it useful. |
+
+Examples of useful observations include a delta on a specific revised budget row, a generated project transaction linked to one source line, and an error that leaves the document in its prior state. For a quantitative check, use test values that distinguish the expected result from a no-op and a double application. For a negative case, identify what the rejected action must preserve and where QA can observe it.
