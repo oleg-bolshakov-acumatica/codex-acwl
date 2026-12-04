@@ -139,6 +139,8 @@ Complete this checklist after classifying the review. Apply change-triggered ite
 12. Complete the Review Checklist, using its architecture references and helper-skill routing for all applicable change types.
 13. Synthesize all tracks into findings ordered by severity.
 
+When a recorded integration-test failure could change the PR review verdict, report the observed CI evidence. Offer [`$acumatica-integration-test-regression`](../acumatica-integration-test-regression/SKILL.md) with the specific PR or Test Portal ID and explain what the analysis could resolve. Invoke it only after the user explicitly accepts or requests it.
+
 ## Session Notes
 
 Use `acumatica-session-notes` when a review is substantial and may resume or hand off (large or spec-backed feature PR, multi-track review left incomplete, or findings awaiting author response). Record the reviewed PR/branch and resolved baseline, the established environment/git layout, per-track status, and open findings so the next pass does not re-resolve context.

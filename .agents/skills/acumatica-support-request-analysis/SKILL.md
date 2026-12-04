@@ -133,6 +133,8 @@ Constraints: approved repository paths; SELECT-only SQL; no Jira writes.
 
 Explicitly state that starting another iteration requires user approval. If approved, run a focused continuation and merge new evidence into the existing report/note. If declined, keep the current confidence and blockers and still complete Stage 10.
 
+When a linked integration-test failure could clarify a customer symptom or regression boundary, include the offer in the Iteration Gate as an optional continuation. Offer [`$acumatica-integration-test-regression`](../acumatica-integration-test-regression/SKILL.md) with the specific PR or Test Portal ID and explain what the analysis could resolve. Invoke it only after the user explicitly accepts or requests it.
+
 ### Stage 10. Jira Comment Proposal — Mandatory
 
 Always use `jira-comment-drafting` after the iteration decision to produce one ready-to-post recommended comment. Never post it automatically.

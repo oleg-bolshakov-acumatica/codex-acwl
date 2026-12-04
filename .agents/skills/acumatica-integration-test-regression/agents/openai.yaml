@@ -1,0 +1,5 @@
+interface:
+  display_name: "Acumatica Integration Test Regression"
+  short_description: "Compare test runs and trace confirmed regressions"
+policy:
+  allow_implicit_invocation: false

@@ -124,6 +124,8 @@ Challenge conclusions that could change the verdict. For critical behavior, trac
 
 Use targeted validation appropriate to the risk and the user's constraints. Distinguish static inspection, syntax parsing, semantic compilation, automated tests, and runtime evidence. Never present one as proof of another. Identify material unverified scenarios without requiring broad builds or speculative tests merely to complete a checklist.
 
+When a recorded integration-test failure on a relevant build could change readiness for handoff, report its effect on the verdict. Offer [`$acumatica-integration-test-regression`](../acumatica-integration-test-regression/SKILL.md) with the specific PR or Test Portal ID and explain what the analysis could resolve. Invoke it only after the user explicitly accepts or requests it.
+
 Use `acumatica-session-notes` to save or update the final review report in the Jira item's notes, normally `feature-final-review.md`. Record exact review inputs, decisive evidence, accepted decisions, remaining questions, and validation limits. When the review is partial, identify which required versions or inputs are missing in the report.
 
 ## Report

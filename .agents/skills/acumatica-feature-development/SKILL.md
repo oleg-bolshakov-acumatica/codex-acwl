@@ -124,6 +124,8 @@ Validation of a feature slice is case-specific. Propose concrete steps proportio
 - Builds, test runs, and write/git steps are environment-specific. Propose them and let the user execute when that fits their setup. Never report an unobserved result.
 - Record the validation outcome and residual risk per slice using the coverage statuses below. A high-risk accounting, posting, or recalculation change that cannot be validated meaningfully is a stop condition.
 
+At a stage transition, flag any recorded integration-test failure that could affect stage closure or the scope of the next fix. Offer [`$acumatica-integration-test-regression`](../acumatica-integration-test-regression/SKILL.md) with the specific PR or Test Portal ID and explain what the analysis could resolve. Invoke it only after the user explicitly accepts or requests it.
+
 ## Output
 
 For regular implementation updates, report:

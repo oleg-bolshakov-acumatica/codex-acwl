@@ -17,6 +17,8 @@ Explain the business purpose, who or what the change affects, and the observable
 2. Use `bitbucket-pr-access` for relevant PRs. When more source is needed, use `acumatica-git-workflow` and `local-change-access` to resolve and inspect a specific revision. Use [the code navigation map](../../../docs/CODE_NAVIGATION.md) to find the affected screen, action, workflow, test, or downstream path. Use `acumatica-development-guidance` when it can clarify a product setup or testing mechanism. Record the applicable affected build, target QA build, and inspected revision when known. A merged target branch establishes the fix train. Use explicit build or QA verification evidence to confirm the exact QA build.
 3. Tie expected results to effective requirements or established product behavior. Cite implementation evidence for discovered triggers and actual behavior. Treat proposed edge cases and regression checks as risk-based coverage. When requirements, implementation, or environment evidence disagree, identify the affected case and decision. Continue with cases that can be specified independently.
 
+4. If the item or change links a Test Portal plan or execution, use [`test-portal-access`](../test-portal-access/SKILL.md) when its results can clarify build applicability, existing coverage, or failures. Continue with the available evidence if the run cannot be read.
+
 ## Design the checks
 
 - **Bug.** Reconstruct the original symptom and the minimum setup that triggers it. Use the same steps on affected and fixed builds where both are available. Describe the symptom to look for and the expected outcome on the fix. Add the closest boundary or neighboring path that could regress. Run root-cause analysis through the workspace's diagnosis workflow if the user requests diagnosis.
@@ -40,5 +42,7 @@ Offer a detection query when a case benefits from checking persisted or downstre
 Use a bounded, parameterized, read-only `SELECT` per checkpoint. Apply `CompanyID` to tenant-partitioned records and joins, and use branch scope where the case requires it. State the run point, parameters and where to obtain them, expected rows or deltas, and the meaning of deviations. For exception-only queries, establish that the target record exists before interpreting zero rows as a pass. If the schema or target is uncertain, describe the proposed detection and expected result with the missing input. Distinguish a query drafted from schema evidence from a query executed on the target build and dataset.
 
 ## Finish the handoff
+
+When a recorded integration-test failure could change acceptance or narrow the required regression coverage, raise it in the handoff. Offer [`$acumatica-integration-test-regression`](../acumatica-integration-test-regression/SKILL.md) with the specific PR or Test Portal ID and explain what the analysis could resolve. Invoke it only after the user explicitly accepts or requests it.
 
 Provide the must-run cases, targeted regression, and any test or data verification that remains open. Distinguish readiness from execution results, including when an existing QA result was recorded on a different build or configuration. Use `acumatica-session-notes` to save or update `.session-notes/<JiraKey>/qa-test-plan.md` when the plan is expected to be reused, handed off, or revised. Include the sources and versions that materially affect a rerun.

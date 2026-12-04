@@ -2,7 +2,7 @@
 
 Write reusable Acumatica workspace instructions, skill examples, and report templates in English. Use the user's requested language for conversations and generated reports unless the deliverable specifies another language.
 
-This is a Codex workspace tailored for Acumatica ERP application engineering on the Projects/Construction team. External context comes from the corporate `jira-internal` and `wiki-internal` MCP servers, optional repository-development guidance, read-only SQL through a local PowerShell facade, and git over a local product checkout. It provides workflow skills for support analysis, code review, spec verification, bugfixing, and feature development.
+This is a Codex workspace tailored for Acumatica ERP application engineering on the Projects/Construction team. External context comes from corporate MCP servers for Jira, Wiki, Bitbucket, and Test Portal, optional repository-development guidance, read-only SQL through a local PowerShell facade, and git over a local product checkout. It provides workflow skills for support analysis, code review, spec verification, bugfixing, and feature development.
 
 ## Role and Working Principles
 
@@ -26,6 +26,7 @@ Start Codex from the workspace root, or pass `-C <workspace-root>`, so the proje
 - `jira-internal` - internal Jira HTTP MCP server; the primary path for Jira reads (`jira_get_issue`, `jira_search`).
 - `wiki-internal` - internal Confluence/Wiki HTTP MCP server; the primary path for Wiki reads (`confluence_get_page`, `confluence_get_comments`, and related read tools) and explicitly authorized technical-specification publication.
 - `bitbucket-internal` - internal read-only Bitbucket HTTP MCP server for pull-request metadata, diffs, discussions, commits, and delivery evidence.
+- `test-portal` - read-only HTTP MCP server for recorded test plans, executions, logs, screenshots, and diagnostic file locations. Access requires the Acumatica corporate network.
 
 If `/mcp` does not show all expected workspace servers, treat it as an MCP configuration or backend-availability problem, not a reason to bypass the approved paths. Globally installed Codex servers may also appear in `/mcp` and are outside this workspace contract:
 
@@ -46,6 +47,7 @@ Use only the designated repository skills for external context:
 - `jira-similar-search` for likely similar Bugs or Support Requests (agent-driven JQL through `jira-internal`, ranked locally).
 - `wiki-access` for `wiki.acumatica.com` reads through `wiki-internal`, including footer and inline comments; `acumatica-technical-specification` owns explicitly authorized publication of technical specifications through the same server.
 - `bitbucket-pr-access` for one specific Bitbucket/Stash pull request through `bitbucket-internal`.
+- `test-portal-access` for existing test plans and execution evidence through `test-portal`.
 - `local-change-access` for a specific change set (branch or commit/ref range) inspected with git over the local `code/` repository.
 - `acumatica-git-workflow` for Jira-related branch/commit discovery and approval-gated Git mutations.
 - `root-cause-origin-analysis` for establishing which prior feature/ChangeRequest/PR/commit and its Jira item introduced a defect, via read-only git archaeology (`blame`, `log -S`/`-G`, `show`) over `code/` mapped to Jira.
@@ -67,6 +69,7 @@ Use high-level workflow skills for task-specific context. Select the relevant pr
 - `acumatica-code-review` - read-only review of a pull request, branch, or diff against Jira intent, architecture, domain, migration, database, test, and maintainability risk.
 - `acumatica-spec-verification` - read-only verification that a pull request or implementation covers a functional specification from Jira and/or Wiki before QA.
 - `acumatica-qa-test-design` - prepare manual QA acceptance by Jira key for a bugfix, Change Request, or technical item. Explain what to verify and how, with reproduction, targeted regression, integration-test selection, or detection SQL as applicable.
+- `acumatica-integration-test-regression` - explicit-request analysis of a recorded integration-test failure by Test Portal ID or PR. Report Test Portal evidence first and obtain separate approval before inspecting product or test source. Other workflows may offer this analysis with a specific input and wait for the user's decision.
 - `acumatica-feature-final-review` - read-only final review of a Projects/Construction feature after iterative development, with separate functional coverage and technical/architectural reconciliation passes, available QA feedback, and assessment of accumulated complexity before handoff or merge.
 - `acumatica-small-bugfix` - minimal low-risk correction for a narrow defect when expected behavior, base branch, and validation are sufficiently clear.
 - `acumatica-bug-backport` - approval-gated creation of a local Service Pack or Patch backport branch and commit from an existing source fix and existing backport Bug; stops before push, pull request, Jira workflow changes, or cascade merge.
@@ -84,7 +87,11 @@ When Jira context is available, use it. For code review, a specific pull request
 
 Specification verification requires sufficient functional requirements. Use Jira requirements when they are complete enough and otherwise resolve the linked or provided specification.
 
-QA test design starts with the Jira item. Sales Demo or another named dataset and Selenium test sources are optional evidence. Request access when it can improve the plan and proceed with the context available.
+QA test design starts with the Jira item. Sales Demo or another named dataset, Selenium test sources, and relevant Test Portal plans or executions are optional evidence. Request access when it can improve the plan and proceed with the context available.
+
+Integration-test regression uses a Test Portal test ID or link, or a PR with
+test runs linked by service-account comments. A verified Git checkout under
+`test/` is optional source evidence after the user approves source analysis.
 
 Feature development and final feature review use versioned functional requirements from the Jira item, Wiki pages, or Markdown files in Git or at local paths. If sufficient requirements are unavailable, explicitly ask for one of those sources. Record each source type, exact URL or other locator, and version before analysis, then record the version analyzed in session notes. Follow `docs/FEATURE_DEVELOPMENT_WORKFLOW.md` for the intake and version checks. Include QA Acceptance issues in final review when available.
 

@@ -1,5 +1,6 @@
-# Local product checkout.
+# Local product and test checkouts.
 /code/
+/test/
 
 # Local investigation and handoff notes.
 /.session-notes/

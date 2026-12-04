@@ -67,6 +67,8 @@ When version-specific behavior matters:
 
 For customer-backup or data-dependent bugs, capture database/server/backup/tenant/`COMPANYID` when present. Use tenant-scoped SQL for tenant-partitioned tables and do not treat cross-tenant matches as confirmation.
 
+When a recorded integration-test failure could change the bugfix diagnosis, fix scope, or validation outcome, identify the unresolved question before proceeding with the affected decision. Offer [`$acumatica-integration-test-regression`](../acumatica-integration-test-regression/SKILL.md) with the specific PR or Test Portal ID and explain what the analysis could resolve. Invoke it only after the user explicitly accepts or requests it.
+
 ## Stop Conditions
 
 Stop and report instead of implementing when:

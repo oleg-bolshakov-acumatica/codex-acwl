@@ -11,7 +11,7 @@ $ErrorActionPreference = "Stop"
 
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $configPath = Join-Path $projectRoot ".codex/config.toml"
-$expectedServers = @("acumatica-development-guidance", "bitbucket-internal", "jira-internal", "powershell-mcp-facade", "wiki-internal")
+$expectedServers = @("acumatica-development-guidance", "bitbucket-internal", "jira-internal", "powershell-mcp-facade", "test-portal", "wiki-internal")
 $expectedFacadeTools = @("sql.describe_table", "sql.list_databases", "sql.search_schema", "sql.select", "server.describe_capabilities")
 $expectedDbProxyBackendVersion = "db-proxy-0.2.0"
 
@@ -231,6 +231,17 @@ if ($blocks.ContainsKey("bitbucket-internal")) {
     else {
         $failures++
         Write-Host ("[http ] bitbucket-internal   -> FAILED: expected https://mcp-gateway.acumatica.com/bitbucket, got {0}" -f $url)
+    }
+}
+
+if ($blocks.ContainsKey("test-portal")) {
+    $url = Get-TomlStringValue -Block ([string]$blocks["test-portal"]) -Key "url"
+    if ($url -eq "https://testportal.acumatica.com/mcp") {
+        Write-Host ("[http ] test-portal           -> {0}" -f $url)
+    }
+    else {
+        $failures++
+        Write-Host ("[http ] test-portal           -> FAILED: expected https://testportal.acumatica.com/mcp, got {0}" -f $url)
     }
 }
 

@@ -2,8 +2,9 @@
 
 A self-contained Codex workspace for Acumatica ERP application engineering on the
 Projects/Construction team. External context comes from the corporate
-`jira-internal`, `wiki-internal`, and `bitbucket-internal` MCP servers, read-only
-SQL through a local PowerShell facade, and git over a local product checkout.
+`jira-internal`, `wiki-internal`, `bitbucket-internal`, and `test-portal` MCP
+servers, read-only SQL through a local PowerShell facade, and git over a local
+product checkout.
 
 The operating contract for the agent lives in `AGENTS.md`. This README is for
 humans setting up and maintaining the workspace.
@@ -18,8 +19,10 @@ codex-acwl/
     skills/                              Workflow and access skills.
   db-mcp/                                SQL-only MCP facade, its config, and Check-Mcp.ps1.
   db-proxy/                              Local read-only SQL backend.
+  scripts/                               Optional Codex daemon launcher (Windows certificate trust).
   docs/                                  Architecture/business/database/reference docs.
   code/                                  Local product checkout (git-ignored, added separately).
+  test/                                  Optional local test checkout (git-ignored, added separately).
 ```
 
 Add a local Acumatica product checkout under `code/` when a workflow needs
@@ -41,6 +44,7 @@ workspace-owned source for these servers.
 | `jira-internal` | http | Internal Jira read path. |
 | `wiki-internal` | http | Confluence/Wiki reads and explicitly authorized technical-specification publication. |
 | `bitbucket-internal` | http | Internal read-only Bitbucket pull-request path. |
+| `test-portal` | http | Read-only access to existing test plans, executions, logs, and screenshots. |
 
 The remote HTTP services require the Acumatica corporate network and any
 OAuth flow they request on first use. The SQL facade can list its tools even when
@@ -75,7 +79,7 @@ codex
 
 ## MCP Availability Checks
 
-If `/mcp` does not list all three expected workspace servers, treat that as
+If `/mcp` does not list all expected workspace servers, treat that as
 configuration or service availability first, not as a reason to bypass the
 approved MCP paths. Codex may also show globally installed servers that are not
 owned by this workspace.
@@ -88,10 +92,19 @@ db-proxy/scripts/Smoke-Test-DbProxy.ps1
 
 Use these checks to separate the failure mode:
 
-- If `jira-internal`, `wiki-internal`, or `bitbucket-internal` is missing, confirm that Codex trusts
-  the workspace and that `.codex/config.toml` contains the expected servers.
+- If an expected workspace server is missing, confirm that Codex trusts the
+  workspace and that `.codex/config.toml` contains the server.
 - If `jira-internal`, `wiki-internal`, or `bitbucket-internal` is present but returns an OAuth,
   unauthorized, or forbidden error, run the matching `codex mcp login` command.
+- To smoke-test `test-portal`, open a fresh Codex session on the corporate
+  network, check `/mcp`, and read a known plan with `get_test_plan_info`.
+  [Test Portal MCP service reference](https://wiki.acumatica.com/pages/viewpage.action?pageId=269918572)
+- On Windows, if Test Portal fails during MCP initialization with a custom CA
+  bundle and works with Windows certificate trust, start the shared Codex
+  daemon with `scripts/Start-CodexDaemon.ps1` from a regular PowerShell terminal.
+  Use `-Restart` to replace an already-running daemon after its active work
+  finishes. Open Codex after the daemon starts. The script selects Windows trust
+  for the launched daemon and restores the shell's certificate settings.
 - If only `powershell-mcp-facade` or a SQL tool fails, check script execution
   policy and the local `db-proxy` backend. The SQL facade does not use
   `codex mcp login`.
@@ -171,6 +184,11 @@ somewhere else, tell the agent the path. Pull requests can be inspected
 directly through `bitbucket-internal`; local source analysis still requires a
 branch or commit range in `code/`.
 
+Integration-test regression analysis can also use an optional test checkout
+under `test/`, for example `test/tests`. Keep it git-ignored like `code/`. If
+Git reports dubious ownership for a copied checkout, add a `safe.directory`
+exception for that path or continue without test source.
+
 ## Workflow Skills
 
 High-level workflow skills:
@@ -180,6 +198,7 @@ High-level workflow skills:
 - `acumatica-code-review`
 - `acumatica-spec-verification`
 - `acumatica-qa-test-design`
+- `acumatica-integration-test-regression` (explicit invocation)
 - `acumatica-feature-final-review`
 - `acumatica-small-bugfix`
 - `acumatica-bug-backport`
@@ -190,10 +209,15 @@ High-level workflow skills:
 For QA test design, ask “What should I verify when accepting AC-123456?” or
 “How do I reproduce AC-123456 and confirm the fix?” The plan uses available
 Jira and implementation evidence and can draw on a test dataset, Selenium test
-sources, or detection SQL when those sources help.
+sources, recorded Test Portal results, or detection SQL when those sources help.
+
+Use `$acumatica-integration-test-regression` with a Test Portal test ID or a
+PR. The first report compares recorded Test Portal runs where possible. After
+separate approval, the analysis can use the product checkout in `code/` and
+an optional test checkout under `test/` to trace the cause.
 
 Lower-level access and analysis skills include `jira-access`, `wiki-access`,
-`bitbucket-pr-access`, `local-change-access`, `database-access`, `jira-similar-search`,
+`bitbucket-pr-access`, `test-portal-access`, `local-change-access`, `database-access`, `jira-similar-search`,
 `related-items-analysis`, `source-code-analysis`,
 `migration-script-consistency-review`, `system-diagnostics-analysis`,
 `database-root-cause-analysis`, `root-cause-origin-analysis`,
@@ -201,7 +225,7 @@ Lower-level access and analysis skills include `jira-access`, `wiki-access`,
 
 ## Safety Model
 
-The workspace is read-only by default. Jira, Wiki, Bitbucket, and SQL access
+The workspace is read-only by default. Jira, Wiki, Bitbucket, Test Portal, and SQL access
 must go through the declared MCP servers and repository skills. SQL is limited
 to read-only `SELECT` through `powershell-mcp-facade`; `db-proxy` enforces this
 at the backend.

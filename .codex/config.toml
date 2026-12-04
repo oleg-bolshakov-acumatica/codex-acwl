@@ -35,6 +35,24 @@ approval_mode = "approve"
 [mcp_servers.wiki-internal.tools.confluence_update_page_section]
 approval_mode = "approve"
 
+[mcp_servers.test-portal]
+url = "https://testportal.acumatica.com/mcp"
+tool_timeout_sec = 60
+enabled_tools = [
+    "compare_executions",
+    "get_diagnostic_files",
+    "get_error_context",
+    "get_execution_summary",
+    "get_screenshot",
+    "get_test_log",
+    "get_test_plan_info",
+    "get_test_plan_results",
+    "get_unique_errors",
+    "list_screenshots",
+    "search_test_history",
+    "search_test_log",
+]
+
 [mcp_servers.bitbucket-internal]
 url = "https://mcp-gateway.acumatica.com/bitbucket"
 tool_timeout_sec = 60
@@ -76,4 +94,10 @@ approval_mode = "approve"
 approval_mode = "approve"
 
 [mcp_servers.bitbucket-internal.tools.browse_repository]
+approval_mode = "approve"
+
+[mcp_servers.bitbucket-internal.tools.list_pull_requests]
+approval_mode = "approve"
+
+[mcp_servers.bitbucket-internal.tools.get_pull_request_comment]
 approval_mode = "approve"
