@@ -22,7 +22,7 @@ codex-acwl/
   scripts/                               Optional Codex daemon launcher (Windows certificate trust).
   docs/                                  Architecture/business/database/reference docs.
   code/                                  Local product checkout (git-ignored, added separately).
-  test/                                  Optional local test checkout (git-ignored, added separately).
+  tests/                                 Optional local test checkout (git-ignored, added separately).
 ```
 
 Add a local Acumatica product checkout under `code/` when a workflow needs
@@ -184,10 +184,10 @@ somewhere else, tell the agent the path. Pull requests can be inspected
 directly through `bitbucket-internal`; local source analysis still requires a
 branch or commit range in `code/`.
 
-Integration-test regression analysis can also use an optional test checkout
-under `test/`, for example `test/tests`. Keep it git-ignored like `code/`. If
-Git reports dubious ownership for a copied checkout, add a `safe.directory`
-exception for that path or continue without test source.
+Integration-test regression analysis can also use an optional checkout of the
+test repository under `tests/`. Keep it git-ignored like `code/`. If Git
+reports dubious ownership for the checkout, add a `safe.directory` exception
+for that path or continue without test source.
 
 ## Workflow Skills
 
@@ -214,7 +214,7 @@ sources, recorded Test Portal results, or detection SQL when those sources help.
 Use `$acumatica-integration-test-regression` with a Test Portal test ID or a
 PR. The first report compares recorded Test Portal runs where possible. After
 separate approval, the analysis can use the product checkout in `code/` and
-an optional test checkout under `test/` to trace the cause.
+an optional test checkout under `tests/` to trace the cause.
 
 Lower-level access and analysis skills include `jira-access`, `wiki-access`,
 `bitbucket-pr-access`, `test-portal-access`, `local-change-access`, `database-access`, `jira-similar-search`,

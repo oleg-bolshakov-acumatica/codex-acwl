@@ -101,7 +101,7 @@ available, report it and the baseline needed to show a regression.
 If source inspection can narrow a material cause, follow the delivered report
 with a request for explicit approval. Name the failure group, suspected build
 or revision interval, and proposed read-only scope in `code/` and optionally
-`test/` and indicate the expected investigation effort when it can be
+`tests/` and indicate the expected investigation effort when it can be
 estimated. Wait for the user's response before opening source, inspecting Git
 history, or retrieving PR source and diffs for this investigation. Initial
 authorization and decisions made in a parent workflow apply only to their
@@ -111,8 +111,8 @@ Stage 1 findings and the validation still needed.
 ## Stage 2. Trace the approved source scope
 
 1. Verify the exact Git checkout roots before using repository evidence.
-   `code/` is the product checkout. `test/` is optional and may contain a
-   nested checkout such as `test/tests`. Check the reported root with read-only
+   `code/` is the product checkout, and `tests/` is the optional test
+   checkout. Check the reported root with read-only
    `git rev-parse --show-toplevel` and ensure it is the intended checkout.
    A result pointing at the workspace root does not establish a test checkout.
    If the test repository is absent, restricted, or reports dubious ownership,

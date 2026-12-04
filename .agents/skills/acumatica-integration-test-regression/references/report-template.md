@@ -20,7 +20,7 @@
   material.
 - **Approval for source analysis** — If warranted, specify the failures and
   revision window to investigate, the proposed read-only scope in `code/` and
-  optional `test/`, and ask for approval after presenting this report.
+  optional `tests/`, and ask for approval after presenting this report.
 
 ## Stage 2. Source findings and proposed fix
 

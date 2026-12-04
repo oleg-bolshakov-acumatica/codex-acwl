@@ -91,7 +91,7 @@ QA test design starts with the Jira item. Sales Demo or another named dataset, S
 
 Integration-test regression uses a Test Portal test ID or link, or a PR with
 test runs linked by service-account comments. A verified Git checkout under
-`test/` is optional source evidence after the user approves source analysis.
+`tests/` is optional source evidence after the user approves source analysis.
 
 Feature development and final feature review use versioned functional requirements from the Jira item, Wiki pages, or Markdown files in Git or at local paths. If sufficient requirements are unavailable, explicitly ask for one of those sources. Record each source type, exact URL or other locator, and version before analysis, then record the version analyzed in session notes. Follow `docs/FEATURE_DEVELOPMENT_WORKFLOW.md` for the intake and version checks. Include QA Acceptance issues in final review when available.
 
@@ -104,6 +104,12 @@ Default source repository location:
 - `code`
 
 The `code` directory is not part of this workspace scaffold and should not be copied from older workspaces as part of setup. Before running Git commands or code-path verification, resolve the repository path first. Use `code` only when `git -C code rev-parse --is-inside-work-tree` confirms it; `.git` may be a directory or a worktree pointer file. If `code` is missing or is not a Git repository, ask for the correct repository path before relying on local Git state or source-code evidence. Do not run product Git commands from the workspace root unless that root is itself the configured product repository.
+
+Optional test repository location:
+
+- `tests`
+
+The `tests` directory is optional and, like `code`, is not part of this workspace scaffold. Use it for integration-test source evidence only when `git -C tests rev-parse --is-inside-work-tree` confirms it. If `tests` is missing or is not a Git repository, continue without test source, or ask for the correct path when test source is required.
 
 Use `acumatica-git-workflow` for Jira-related branch, commit, and PR discovery and for task-branch, staging, commit, or push workflows. Read-only Git discovery may run without workflow confirmation. Every non-read-only Git operation, including fetch and branch switching, requires explicit user confirmation; a generic implementation or analysis request is not confirmation. Before creating a branch from stable, refresh that stable ref with a confirmed fetch and branch from the verified remote-tracking ref.
 
