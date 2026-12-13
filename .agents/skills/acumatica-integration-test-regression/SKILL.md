@@ -141,3 +141,7 @@ Stage 1 findings and the validation still needed.
    side constant, such as the same test revision on two product builds or two
    test revisions on one build. Keep source review read-only and leave test
    runs, Git mutations, and implementation to separately authorized workflows.
+
+<!-- BEGIN site-toolkit:pointer -->
+**Live site check (optional).** A check on a training Acumatica site is possible. Offer it, do not start it. See the `acumatica-site` skill and its `references/offering.md`.
+<!-- END site-toolkit:pointer -->

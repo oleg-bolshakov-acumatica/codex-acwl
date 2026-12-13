@@ -138,3 +138,7 @@ For regular implementation updates, report:
 6. at the stage boundary, the requirements version comparison and the requested decision on closure and any next stage. Record the user's decision in the stage note.
 
 For coverage reviews, use statuses consistently: **Implemented**, **Partially implemented**, **Missing**, **Unclear**, **Deferred**, and **Not applicable**.
+
+<!-- BEGIN site-toolkit:pointer -->
+**Live site check (optional).** A check on a training Acumatica site is possible. Offer it, do not start it. See the `acumatica-site` skill and its `references/offering.md`.
+<!-- END site-toolkit:pointer -->

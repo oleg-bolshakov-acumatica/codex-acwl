@@ -24,3 +24,6 @@
 /.idea/
 .DS_Store
 Thumbs.db
+
+# Acumatica site toolkit local state.
+/web-proxy/.local/

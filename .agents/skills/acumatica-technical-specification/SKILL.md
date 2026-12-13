@@ -57,3 +57,7 @@ Confirm that the document's schema, component roles, selected signatures and rel
 Check that macros remain native, source languages and collapse settings are correct, and diagram labels, arrows and colors are readable. A change confined to diagram styling must not alter document prose, code blocks, relationships or other diagrams.
 
 Report the destination, saved version and meaningful changes. Distinguish saved-content verification from actual visual rendering or runtime validation; do not claim checks that the available tools did not perform.
+
+<!-- BEGIN site-toolkit:pointer -->
+**Live site check (optional).** A check on a training Acumatica site is possible. Offer it, do not start it. See the `acumatica-site` skill and its `references/offering.md`.
+<!-- END site-toolkit:pointer -->

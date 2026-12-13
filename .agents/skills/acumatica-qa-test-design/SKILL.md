@@ -46,3 +46,7 @@ Use a bounded, parameterized, read-only `SELECT` per checkpoint. Apply `CompanyI
 When a recorded integration-test failure could change acceptance or narrow the required regression coverage, raise it in the handoff. Offer [`$acumatica-integration-test-regression`](../acumatica-integration-test-regression/SKILL.md) with the specific PR or Test Portal ID and explain what the analysis could resolve. Invoke it only after the user explicitly accepts or requests it.
 
 Provide the must-run cases, targeted regression, and any test or data verification that remains open. Distinguish readiness from execution results, including when an existing QA result was recorded on a different build or configuration. Use `acumatica-session-notes` to save or update `.session-notes/<JiraKey>/qa-test-plan.md` when the plan is expected to be reused, handed off, or revised. Include the sources and versions that materially affect a rerun.
+
+<!-- BEGIN site-toolkit:pointer -->
+**Live site check (optional).** A check on a training Acumatica site is possible. Offer it, do not start it. See the `acumatica-site` skill and its `references/offering.md`.
+<!-- END site-toolkit:pointer -->

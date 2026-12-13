@@ -33,3 +33,7 @@ Write in the analyst's language. Lead with the answer and its conditions. For a 
 1. **Current behavior.** Explain what the user sees, which event produces it and where it was verified. Cite decisive source as `path:line` at the inspected revision, a versioned specification section, a test or a scoped data observation alongside the relevant claim.
 2. **Options and recommendation.** Explain which premise holds, the relevant precedent and the trade-off that changes the choice. Distinguish verified behavior, intended behavior and proposed design. For a consequential hypothesis, give its basis and a practical way to disprove it.
 3. **Open decisions.** Surface additional questions or research directions that could change the recommendation. Explain why each matters. Resolve discoverable technical facts during the investigation and direct business policy choices to the analyst.
+
+<!-- BEGIN site-toolkit:pointer -->
+**Live site check (optional).** A check on a training Acumatica site is possible. Offer it, do not start it. See the `acumatica-site` skill and its `references/offering.md`.
+<!-- END site-toolkit:pointer -->

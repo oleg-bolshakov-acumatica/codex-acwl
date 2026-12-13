@@ -112,3 +112,7 @@ Use this final structure:
 4. **Fix summary**
 5. **Validation**
 6. **Risks or limitations**
+
+<!-- BEGIN site-toolkit:pointer -->
+**Live site check (optional).** A check on a training Acumatica site is possible. Offer it, do not start it. See the `acumatica-site` skill and its `references/offering.md`.
+<!-- END site-toolkit:pointer -->

@@ -109,3 +109,7 @@ Write the final verification report in English using this structure:
 4. **Architecture and Maintainability Notes** - only issues tied to `ARCHITECTURE_RULES.md`, `REFACTORINGS.md`, or implementation risk.
 5. **Verification Limitations** - missing/ambiguous spec, unresolved Wiki comments, truncated Jira/Wiki/PR content, inability to map requirement to code, missing tests, or baseline uncertainty.
 6. **Final Verdict** - one of: **Meets specification**, **Mostly meets specification with gaps**, **Does not meet specification**, **Cannot verify fully**.
+
+<!-- BEGIN site-toolkit:pointer -->
+**Live site check (optional).** A check on a training Acumatica site is possible. Offer it, do not start it. See the `acumatica-site` skill and its `references/offering.md`.
+<!-- END site-toolkit:pointer -->

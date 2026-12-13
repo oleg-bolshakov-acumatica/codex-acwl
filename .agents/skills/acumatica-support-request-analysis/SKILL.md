@@ -205,3 +205,7 @@ Before finalizing, verify:
 - `## 10. Jira Comment Proposal` contains ready-to-post text but performs no Jira write;
 - substantial investigation notes were handled through `acumatica-session-notes` when needed;
 - omitted steps that materially reduce confidence are disclosed.
+
+<!-- BEGIN site-toolkit:pointer -->
+**Live site check (optional).** A check on a training Acumatica site is possible. Offer it, do not start it. See the `acumatica-site` skill and its `references/offering.md`.
+<!-- END site-toolkit:pointer -->
