@@ -24,7 +24,7 @@
                   "web-proxy/acumatica_proxy/modern.py":  "2027877bc29679778f7d91b29cd5f443837541caa6b859344f32f3b348c2158e",
                   "web-proxy/acumatica_proxy/server.py":  "75b421b5ca59e29b1da7288c233fcea1d6af0b8cea861ece42c041f771bf2ec6",
                   "web-proxy/acumatica_proxy/sites.py":  "48642db4998bd8293e1c949ac86f300b80e1f775ba16d475d04b3ccd7042bbf6",
-                  "web-proxy/acumatica_proxy/training.py":  "fafaa67f2fa70123b87bfdafa0afdc30d1ce5d71610ad8b636392020ff36da1f",
+                  "web-proxy/acumatica_proxy/training.py":  "74785cf0d7b807e80f0e6b23a9ea32d2fc6bf188fc3e609d4cf331cbd637fc46",
                   "web-proxy/acumatica_proxy/budget.py":  "1f6bae1578268bc11684850336e563b58ac563a7eda6bf56fe26d6eb30efc59b",
                   "web-proxy/acumatica_proxy/dom/probe.js":  "5df951e6f0954f7f85750b15f5e2c7a9d51719d96cffff0b70cd3eaa6f85d407",
                   "web-proxy/acumatica_proxy/dom/versions.js":  "2bbaaaa6d536057639d9686a9ae56b68e85b546b105e8bea3e1f5e3a6c402da1",
@@ -39,15 +39,17 @@
                   "web-proxy/Start.ps1":  "72f4993dd237faf815449fdef65ac89b6034bba1ce3d126cb8be48824af663b1",
                   "web-proxy/README.md":  "37668161d2cca0ba05fb873d47a6fa9e82a72d539f845eb7f307b15f1534dabf",
                   "web-proxy/scripts/Smoke-Test-WebProxy.ps1":  "8584019cbf782caa9d6afc43e600d273aef0f171b2f8d06f58036492eaaeed7e",
-                  ".agents/skills/acumatica-site/SKILL.md":  "af13937c9bf3eda00221703408f704fcc1c4c4959acb0641b0171d35c13a8efa",
+                  ".agents/skills/acumatica-site/SKILL.md":  "d3024bf7a5cef9fdd2c7fceda3f31ba5d48571b2bb360c0c4d00f2d5b07f6285",
                   ".agents/skills/acumatica-site/references/help.md":  "e93376e60b1d7809fbca1b7b44498ab8620d2d1060e05707ce307fd190be9470",
-                  ".agents/skills/acumatica-site/references/checks.md":  "18f5ca55a2728385defb2ff8d6b531a28816b52e542c284c94085ddc0e7213ca",
+                  ".agents/skills/acumatica-site/references/checks.md":  "db7c1f434768a6fd5e220e7bdacfc34a4fb4779455507ece2c4ce09dca12c7c9",
                   ".agents/skills/acumatica-site/references/controls.md":  "53801592912ce5383be9defa1c80f7bfc769fbac132ff3bac78bc8d9bdf335bc",
                   ".agents/skills/acumatica-site/references/escalation.md":  "43611985589adc9bd4d5a9f89d96b57a042a4f4b902a2cc752c9614aed24d8ba",
                   ".agents/skills/acumatica-site/references/localization.md":  "4de990a767dcd002ee8339294dc41ed6a86400694555cbdab4b21372ac34d987",
                   ".agents/skills/acumatica-site/references/navigation.md":  "37fabc7aca58690eb2c9e533bfdf2d6d2c74b46448a8ff54ef177ee1872f6ea9",
                   ".agents/skills/acumatica-site/references/operations.md":  "229f62f12065d9ba3316ddfa88fa4d5f659178df11328cc69ffe7cc7730c94be",
-                  ".agents/skills/acumatica-site/references/results.md":  "0cf810b96611df401e35d95205ed994cd9147d1763335ca96327f68e4eb0745e",
-                  ".agents/skills/acumatica-site/references/offering.md":  "eaec94030c462829df602f86c876f4712ac472f7b4b31e8bef23bc93b622e6bb"
+                  ".agents/skills/acumatica-site/references/results.md":  "976f9126d7b9d68fbe409170b9f65a61eed2a71780235da26d60d6580c256d59",
+                  ".agents/skills/acumatica-site/references/offering.md":  "eaec94030c462829df602f86c876f4712ac472f7b4b31e8bef23bc93b622e6bb",
+                  ".agents/skills/acumatica-site/references/sign-in.md":  "c88f11277d088cd9d34d421310e4377df4b217fa6f17b9e148351402d6210de6",
+                  ".agents/skills/acumatica-site/references/feedback.md":  "860ee618303be4376565fe21d3a3d01e3829cb2b0d905c2b89d05a5d20fb0669"
               }
 }
