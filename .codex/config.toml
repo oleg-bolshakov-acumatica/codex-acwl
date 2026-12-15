@@ -106,7 +106,7 @@ approval_mode = "approve"
 [mcp_servers.acumatica-site-mcp]
 command = "python"
 # Paths resolve from the Codex session working directory.
-args = ["-m", "acumatica_mcp", "--config", "web-proxy/.local/facade.json"]
+args = ["-m", "acumatica_mcp", "--config", "web-proxy/.local/config.json"]
 env = { PYTHONPATH = "web-mcp" }
 startup_timeout_sec = 20
 tool_timeout_sec = 130

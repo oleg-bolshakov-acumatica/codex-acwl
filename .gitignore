@@ -26,7 +26,8 @@
 Thumbs.db
 
 # Acumatica site toolkit local state.
-/web-proxy/.local/
+/web-proxy/.local/*
+!/web-proxy/.local/config.json
 
 # Acumatica site toolkit local state.
 /web-mcp/**/__pycache__/
