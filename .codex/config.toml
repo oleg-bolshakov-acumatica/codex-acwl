@@ -111,5 +111,5 @@ env = { PYTHONPATH = "web-mcp" }
 startup_timeout_sec = 20
 tool_timeout_sec = 130
 default_tools_approval_mode = "approve"
-enabled_tools = ["list_sites", "open_site", "get_site_info", "sign_in_demo", "find_screen", "get_screen_help", "open_screen", "inspect_screen", "select_tab", "invoke_action", "get_operation_status", "read_trace", "read_grid", "set_grid_cell", "filter_grid", "open_record", "new_record", "set_field", "select_lookup", "open_lookup", "save_record", "wait_for", "diagnose_screen", "read_record", "read_visible", "press_control", "set_tab_mode", "get_evidence"]
+enabled_tools = ["list_sites", "open_site", "get_site_info", "inspect_shell", "set_business_date", "select_organization", "sign_in_demo", "find_screen", "get_screen_help", "open_screen", "inspect_screen", "select_tab", "invoke_action", "get_operation_status", "read_trace", "read_grid", "set_grid_cell", "filter_grid", "open_record", "new_record", "set_field", "select_lookup", "open_lookup", "save_record", "wait_for", "diagnose_screen", "read_record", "read_visible", "press_control", "set_tab_mode", "get_evidence"]
 # END acumatica-site-mcp
